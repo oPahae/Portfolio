@@ -254,6 +254,18 @@ const projects = [
   },
   {
     _id: ++i,
+    title: "Spotkick",
+    description:
+      "Real-time 1v1 multiplayer 3D penalty shootout for desktop browsers.",
+    technologies: ["ThreeJS"],
+    type: "personel",
+    site: "https://spotkick.pahae.online",
+    github: "https://github.com/oPahae/Spotkick",
+    lvl: 50,
+    createdAt: "07/11/2026",
+  },
+  {
+    _id: ++i,
     title: "Tasky",
     description:
       "A desktop application for managing software projects, handling the entire project lifecycle from planning to final delivery.",
@@ -328,6 +340,7 @@ const projects = [
       "A full-stack social network: news feed, reels, stories, real-time messaging, audio/video calls, community servers, premium, and administration.",
     technologies: ["NextJS", "WebRTC"],
     type: "personel",
+    site: "https://vynora.pahae.online",
     github: "https://github.com/oPahae/Vynora",
     lvl: 57,
     createdAt: "31/10/2026",
