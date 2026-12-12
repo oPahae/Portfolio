@@ -131,7 +131,7 @@ const useMobileRedirect = () => {
     const userAgent = navigator.userAgent.toLowerCase();
     const isMobile = /android|iphone|ipad|ipod|mobile/i.test(userAgent);
     if (isMobile) {
-      router.replace("/portfolio");
+      router.replace("/tel");
     }
   }, [router]);
 };
