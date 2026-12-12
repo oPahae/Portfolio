@@ -56,7 +56,7 @@ export default function MobileWarning() {
             onClick={handleClose}
             className="w-full bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 text-black font-semibold py-4 px-6 rounded-lg hover:opacity-90 transition-opacity duration-200"
           >
-            Okay, I understand
+            Okay, go back
           </button>
           
           <button
