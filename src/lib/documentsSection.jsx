@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useStored } from "@/windows/session";
+import { useMemo, useState } from "react";
 import {
   Award,
   Briefcase,
@@ -10,10 +11,16 @@ import {
   GraduationCap,
   Languages,
   Search,
-} from 'lucide-react';
-import SectionHeading from './sectionHeading';
-import { documentTypes } from '../lib/portfolio';
-import { container, focusRing, panel, sectionSpacing, textLink } from '../lib/classes';
+} from "lucide-react";
+import SectionHeading from "./sectionHeading";
+import { documentTypes } from "../lib/portfolio";
+import {
+  container,
+  focusRing,
+  panel,
+  sectionSpacing,
+  textLink,
+} from "../lib/classes";
 
 const typeIcons = {
   cv: FileText,
@@ -24,13 +31,13 @@ const typeIcons = {
   stage: Briefcase,
 };
 
-const filters = [{ id: 'all', label: 'All' }, ...documentTypes];
+const filters = [{ id: "all", label: "All" }, ...documentTypes];
 
 const normalize = (value) =>
   value
     .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 
 function DocumentRow({ doc }) {
   const Icon = typeIcons[doc.type] ?? FileText;
@@ -44,10 +51,12 @@ function DocumentRow({ doc }) {
         <div>
           <h4 className="font-medium">{doc.title}</h4>
           {doc.description ? (
-            <p className="mt-0.5 text-sm text-muted dark:text-muted-dark">{doc.description}</p>
+            <p className="mt-0.5 text-sm text-muted dark:text-muted-dark">
+              {doc.description}
+            </p>
           ) : null}
           <p className="mt-1 text-sm text-muted dark:text-muted-dark">
-            {doc.provider ? `${doc.provider}, ` : ''}
+            {doc.provider ? `${doc.provider}, ` : ""}
             {doc.dateLabel}
           </p>
         </div>
@@ -65,7 +74,12 @@ function DocumentRow({ doc }) {
             <Eye className="h-4 w-4" aria-hidden="true" />
             Open
           </a>
-          <a href={doc.file} download aria-label={`Download ${doc.title}`} className={textLink}>
+          <a
+            href={doc.file}
+            download
+            aria-label={`Download ${doc.title}`}
+            className={textLink}
+          >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download
           </a>
@@ -80,21 +94,23 @@ function DocumentRow({ doc }) {
   );
 }
 
-export default function DocumentsSection({ documents }) {
-  const [type, setType] = useState('all');
-  const [query, setQuery] = useState('');
+export default function DocumentsSection({ documents, embedded }) {
+  const [type, setType] = useStored(embedded && "docsType", "all");
+  const [query, setQuery] = useStored(embedded && "docsQuery", "");
 
   const groups = useMemo(() => {
     const needle = normalize(query.trim());
     return documentTypes
-      .filter((item) => type === 'all' || item.id === type)
+      .filter((item) => type === "all" || item.id === type)
       .map((item) => ({
         ...item,
         docs: documents.filter(
           (doc) =>
             doc.type === item.id &&
-            (needle === '' ||
-              normalize(`${doc.title} ${doc.description ?? ''} ${doc.provider ?? ''}`).includes(needle))
+            (needle === "" ||
+              normalize(
+                `${doc.title} ${doc.description ?? ""} ${doc.provider ?? ""}`,
+              ).includes(needle)),
         ),
       }))
       .filter((group) => group.docs.length > 0);
@@ -116,7 +132,11 @@ export default function DocumentsSection({ documents }) {
         />
 
         <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label="Filter documents by type" className="flex flex-wrap gap-2">
+          <div
+            role="group"
+            aria-label="Filter documents by type"
+            className="flex flex-wrap gap-2"
+          >
             {filters.map((filter) => {
               const selected = type === filter.id;
               return (
@@ -127,8 +147,8 @@ export default function DocumentsSection({ documents }) {
                   aria-pressed={selected}
                   className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${focusRing} ${
                     selected
-                      ? 'border-ink bg-ink text-paper dark:border-ink-dark dark:bg-ink-dark dark:text-paper-dark'
-                      : 'border-line text-muted hover:border-violet-400 hover:text-ink dark:border-line-dark dark:text-muted-dark dark:hover:border-violet-500 dark:hover:text-ink-dark'
+                      ? "border-ink bg-ink text-paper dark:border-ink-dark dark:bg-ink-dark dark:text-paper-dark"
+                      : "border-line text-muted hover:border-violet-400 hover:text-ink dark:border-line-dark dark:text-muted-dark dark:hover:border-violet-500 dark:hover:text-ink-dark"
                   }`}
                 >
                   {filter.label}
@@ -162,14 +182,19 @@ export default function DocumentsSection({ documents }) {
 
         {groups.length === 0 ? (
           <p className="text-muted dark:text-muted-dark">
-            No documents match this search. Change the keyword or choose another type.
+            No documents match this search. Change the keyword or choose another
+            type.
           </p>
         ) : (
           <div className="space-y-10">
             {groups.map((group) => (
               <div key={group.id}>
-                <h3 className="mb-4 font-display text-xl font-semibold tracking-tight">{group.label}</h3>
-                <ul className={`${panel} divide-y divide-line dark:divide-line-dark`}>
+                <h3 className="mb-4 font-display text-xl font-semibold tracking-tight">
+                  {group.label}
+                </h3>
+                <ul
+                  className={`${panel} divide-y divide-line dark:divide-line-dark`}
+                >
                   {group.docs.map((doc) => (
                     <DocumentRow key={doc.id} doc={doc} />
                   ))}

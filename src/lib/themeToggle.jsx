@@ -1,13 +1,21 @@
-import { Moon, Sun } from 'lucide-react';
-import { focusRing } from '../lib/classes';
+import { useEffect } from "react";
+import { Moon, Sun } from "lucide-react";
+import { focusRing } from "../lib/classes";
 
 export default function ThemeToggle() {
+  useEffect(() => {
+    document.documentElement.classList.toggle(
+      "dark",
+      localStorage.getItem("theme") === "dark",
+    );
+    return () => document.documentElement.classList.remove("dark");
+  }, []);
   const toggleTheme = () => {
     const root = document.documentElement;
-    const next = root.classList.contains('dark') ? 'light' : 'dark';
-    root.classList.toggle('dark', next === 'dark');
+    const next = root.classList.contains("dark") ? "light" : "dark";
+    root.classList.toggle("dark", next === "dark");
     try {
-      localStorage.setItem('theme', next);
+      localStorage.setItem("theme", next);
     } catch {
       return;
     }

@@ -1,53 +1,54 @@
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/router';
-import { ChevronRight } from 'lucide-react';
-import { systemInfo } from '@/utils/apps';
+import { useState, useEffect } from "react";
+import { useRouter } from "next/router";
+import { ChevronRight } from "lucide-react";
+import { systemInfo } from "@/utils/apps";
 
 export default function WindowsShutdown() {
   const router = useRouter();
-  const [phase, setPhase] = useState('shutdown'); // shutdown, off, bios
+  const [phase, setPhase] = useState("shutdown");
   const [showFormatConfirm, setShowFormatConfirm] = useState(false);
   const [shutdownProgress, setShutdownProgress] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [msg, setMsg] = useState('');
+  const [msg, setMsg] = useState("");
   const bootOptions = [
     {
-      id: 'normal',
-      label: 'Normal Startup',
-      description: 'Start the operating system',
-      action: () => router.push('/'),
-      color: 'border-blue-500'
+      id: "normal",
+      label: "Normal Startup",
+      description: "Start the operating system",
+      action: () => router.push("/"),
+      color: "border-blue-500",
     },
     {
-      id: 'bios',
-      label: 'BIOS Configuration',
-      description: 'Access system settings',
-      action: () => setPhase('bios'),
-      color: 'border-gray-500'
+      id: "bios",
+      label: "BIOS Configuration",
+      description: "Access system settings",
+      action: () => setPhase("bios"),
+      color: "border-gray-500",
     },
     {
-      id: 'safe',
-      label: 'Safe Mode',
-      description: 'Start with minimal drivers',
-      action: () => router.push('/?mode=safe'),
-      color: 'border-yellow-500'
+      id: "safe",
+      label: "Safe Mode",
+      description: "Start with minimal drivers",
+      action: () => router.push("/?mode=safe"),
+      color: "border-yellow-500",
     },
     {
-      id: 'format',
-      label: 'Disk Formatting',
-      description: 'Erase all data',
+      id: "format",
+      label: "Disk Formatting",
+      description: "Erase all data",
       action: () => setShowFormatConfirm(true),
-      color: 'border-red-500'
-    }
+      color: "border-red-500",
+    },
   ];
 
   useEffect(() => {
     const handleKey = (e) => {
       switch (e.key) {
-
         case "F1":
           e.preventDefault();
-          setMsg("BIOS Help: Use the arrow keys to navigate.\nF10 to save and exit.");
+          setMsg(
+            "BIOS Help: Use the arrow keys to navigate.\nF10 to save and exit.",
+          );
           break;
 
         case "F5":
@@ -72,7 +73,7 @@ export default function WindowsShutdown() {
 
         case "F12":
           e.preventDefault();
-          router.push('/');
+          router.push("/");
           break;
 
         default:
@@ -88,13 +89,12 @@ export default function WindowsShutdown() {
   }, [phase]);
 
   useEffect(() => {
-    if (phase === 'shutdown') {
-      // Shutdown progress animation
+    if (phase === "shutdown") {
       const interval = setInterval(() => {
-        setShutdownProgress(prev => {
+        setShutdownProgress((prev) => {
           if (prev >= 100) {
             clearInterval(interval);
-            setTimeout(() => setPhase('off'), 500);
+            setTimeout(() => setPhase("off"), 500);
             return 100;
           }
           return prev + 2;
@@ -105,30 +105,28 @@ export default function WindowsShutdown() {
   }, [phase]);
 
   const handleFormat = () => {
-    // Deleting IndexedDB
-    if (window.indexedDB) {
-      indexedDB.databases().then(databases => {
-        databases.forEach(db => {
-          if (db.name) indexedDB.deleteDatabase(db.name);
-        });
-      });
-    }
-
-    // Removing specific localStorage items
-    localStorage.removeItem('currentFile');
-    localStorage.removeItem('currentFolder');
+    if (window.indexedDB) indexedDB.deleteDatabase("DesktopDB");
+    Object.keys(localStorage)
+      .filter((k) => k.startsWith("pahaeOS.v2."))
+      .forEach((k) => localStorage.removeItem(k));
+    localStorage.removeItem("currentFile");
+    localStorage.removeItem("currentFolder");
 
     setShowFormatConfirm(false);
   };
 
-  if (phase === 'bios') {
+  if (phase === "bios") {
     return (
       <div className="fixed inset-0 bg-blue-900 text-white font-mono text-sm overflow-auto">
         <div className="p-6">
           <div className="border-2 border-white p-4 mb-4">
             <h1 className="text-2xl mb-4 text-center">AMERICAN MEGATRENDS</h1>
             <p className="text-center text-xs mb-6">{systemInfo.bios}</p>
-            {msg && <span className="text-center text-xs font-bold font-mono text-red-600 mb-6">{msg}</span>}
+            {msg && (
+              <span className="text-center text-xs font-bold font-mono text-red-600 mb-6">
+                {msg}
+              </span>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-8">
@@ -137,14 +135,16 @@ export default function WindowsShutdown() {
               <div className="space-y-1 pl-4">
                 <p>BIOS Version: {systemInfo.biosVersion}</p>
                 <p>Build Date: {systemInfo.buildDate}</p>
-                <p>Processor: {systemInfo.processor.split('@')[0].trim()}</p>
-                <p>Speed: {systemInfo.processor.split('@')[1].trim()}</p>
+                <p>Processor: {systemInfo.processor.split("@")[0].trim()}</p>
+                <p>Speed: {systemInfo.processor.split("@")[1].trim()}</p>
                 <p>Total Memory: {systemInfo.installedRom}</p>
                 <p>System Date: {new Date().toLocaleDateString()}</p>
                 <p>System Time: {new Date().toLocaleTimeString()}</p>
               </div>
 
-              <h2 className="bg-white text-blue-900 px-2 py-1 mb-2 mt-4">BOOT</h2>
+              <h2 className="bg-white text-blue-900 px-2 py-1 mb-2 mt-4">
+                BOOT
+              </h2>
               <div className="space-y-1 pl-4">
                 <p>Boot Option #1: [Windows Boot Manager]</p>
                 <p>Boot Option #2: [UEFI: USB Device]</p>
@@ -153,7 +153,9 @@ export default function WindowsShutdown() {
             </div>
 
             <div>
-              <h2 className="bg-white text-blue-900 px-2 py-1 mb-2">ADVANCED</h2>
+              <h2 className="bg-white text-blue-900 px-2 py-1 mb-2">
+                ADVANCED
+              </h2>
               <div className="space-y-1 pl-4">
                 <p>CPU Configuration</p>
                 <p className="pl-4">Virtualization: [Enabled]</p>
@@ -163,7 +165,9 @@ export default function WindowsShutdown() {
                 <p>Network Stack: [Enabled]</p>
               </div>
 
-              <h2 className="bg-white text-blue-900 px-2 py-1 mb-2 mt-4">SECURITY</h2>
+              <h2 className="bg-white text-blue-900 px-2 py-1 mb-2 mt-4">
+                SECURITY
+              </h2>
               <div className="space-y-1 pl-4">
                 <p>Administrator Password: [Not Installed]</p>
                 <p>User Password: [Not Installed]</p>
@@ -183,7 +187,7 @@ export default function WindowsShutdown() {
 
           <div className="mt-6 text-center">
             <button
-              onClick={() => setPhase('off')}
+              onClick={() => setPhase("off")}
               className="bg-white text-blue-900 px-6 py-2 font-bold hover:bg-gray-200 transition"
             >
               ← Back to menu
@@ -194,29 +198,28 @@ export default function WindowsShutdown() {
     );
   }
 
-  if (phase === 'off') {
+  if (phase === "off") {
     return (
       <div className="fixed inset-0 bg-black flex items-center justify-center">
         <div className="text-center space-y-8">
           <div className="w-full max-w-3xl overflow-y-scroll">
-            {/* Header */}
             <div className="mb-8 border-b border-gray-700 pb-6">
               <p className="text-sm text-gray-500 font-mono ml-6">
                 Version 2.4.1 | Press Enter to select
               </p>
             </div>
 
-            {/* Boot Options */}
             <div className="space-y-3 mb-8">
               {bootOptions.map((option, index) => (
                 <button
                   key={option.id}
                   onClick={option.action}
                   onMouseEnter={() => setSelectedIndex(index)}
-                  className={`w-full text-left p-4 border-l-4 transition-all duration-200 ${selectedIndex === index
-                    ? `${option.color} bg-gray-800 shadow-lg`
-                    : 'border-transparent bg-gray-850 hover:bg-gray-800'
-                    }`}
+                  className={`w-full text-left p-4 border-l-4 transition-all duration-200 ${
+                    selectedIndex === index
+                      ? `${option.color} bg-gray-800 shadow-lg`
+                      : "border-transparent bg-gray-850 hover:bg-gray-800"
+                  }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
@@ -240,7 +243,6 @@ export default function WindowsShutdown() {
               ))}
             </div>
 
-            {/* Footer Info */}
             <div className="border-t border-gray-800 pt-4">
               <div className="grid grid-cols-2 gap-4 text-xs font-mono text-gray-600">
                 <div>
@@ -252,7 +254,6 @@ export default function WindowsShutdown() {
               </div>
             </div>
 
-            {/* Format Confirmation Modal */}
             {showFormatConfirm && (
               <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center p-4">
                 <div className="bg-gray-800 border border-red-500 p-6 max-w-md w-full">
@@ -266,7 +267,7 @@ export default function WindowsShutdown() {
                   <div className="flex gap-3">
                     <button
                       onClick={() => {
-                        alert('Formatting cancelled');
+                        alert("Formatting cancelled");
                         setShowFormatConfirm(false);
                       }}
                       className="flex-1 bg-gray-700 hover:bg-gray-600 text-white py-3 font-mono text-sm transition"
@@ -275,7 +276,7 @@ export default function WindowsShutdown() {
                     </button>
                     <button
                       onClick={() => {
-                        alert('Formatting system...');
+                        alert("Formatting system...");
                         setShowFormatConfirm(false);
                       }}
                       className="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 font-mono text-sm transition"
@@ -292,10 +293,12 @@ export default function WindowsShutdown() {
         {showFormatConfirm && (
           <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
             <div className="bg-black p-8 rounded-lg max-w-md border-2 border-red-500">
-              <h2 className="text-red-500 text-2xl font-bold mb-4">⚠️ WARNING</h2>
+              <h2 className="text-red-500 text-2xl font-bold mb-4">
+                ⚠️ WARNING
+              </h2>
               <p className="text-white mb-6">
-                You are about to completely format the system.
-                All data will be permanently deleted.
+                You are about to completely format the system. All data will be
+                permanently deleted.
               </p>
               <p className="text-yellow-400 mb-6 font-semibold">
                 This action is irreversible!

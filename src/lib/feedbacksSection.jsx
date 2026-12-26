@@ -1,7 +1,7 @@
-import { Linkedin } from 'lucide-react';
-import SectionHeading from './sectionHeading';
-import { testimonials } from '../lib/portfolio';
-import { container, panel, sectionSpacing, textLink } from '../lib/classes';
+import { Linkedin } from "lucide-react";
+import SectionHeading from "./sectionHeading";
+import { testimonials } from "../lib/portfolio";
+import { container, panel, sectionSpacing, textLink } from "../lib/classes";
 
 export default function FeedbacksSection() {
   return (
@@ -33,7 +33,9 @@ export default function FeedbacksSection() {
                   </span>
                   <div>
                     <p className="font-medium">{item.name}</p>
-                    <p className="text-sm text-muted dark:text-muted-dark">{item.role}</p>
+                    <p className="text-sm text-muted dark:text-muted-dark">
+                      {item.role}
+                    </p>
                     {item.linkedin ? (
                       <a
                         href={item.linkedin}

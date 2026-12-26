@@ -1,28 +1,28 @@
-import Head from 'next/head';
-import { existsSync } from 'fs';
-import path from 'path';
-import SiteHeader from '../lib/siteHeader';
-import HeroSection from '../lib/heroSection';
-import AboutSection from '../lib/aboutSection';
-import AchievementsSection from '../lib/achievementsSection';
-import SkillsSection from '../lib/skillsSection';
-import ProjectsSection from '../lib/projectsSection';
-import DocumentsSection from '../lib/documentsSection';
-import FeedbacksSection from '../lib/feedbacksSection';
-import ContactSection from '../lib/contactSection';
-import SiteFooter from '../lib/siteFooter';
-import AiAssistant from '../lib/aiAssistant';
-import { normalizeDocuments, siteConfig } from '../lib/portfolio';
+import Head from "next/head";
+import { existsSync } from "fs";
+import path from "path";
+import SiteHeader from "../lib/siteHeader";
+import HeroSection from "../lib/heroSection";
+import AboutSection from "../lib/aboutSection";
+import AchievementsSection from "../lib/achievementsSection";
+import SkillsSection from "../lib/skillsSection";
+import ProjectsSection from "../lib/projectsSection";
+import DocumentsSection from "../lib/documentsSection";
+import FeedbacksSection from "../lib/feedbacksSection";
+import ContactSection from "../lib/contactSection";
+import SiteFooter from "../lib/siteFooter";
+import AiAssistant from "../lib/aiAssistant";
+import { normalizeDocuments, siteConfig } from "../lib/portfolio";
 
 export async function getStaticProps() {
   const documents = normalizeDocuments((file) =>
-    existsSync(path.join(process.cwd(), 'public', file))
+    existsSync(path.join(process.cwd(), "public", file)),
   );
   return { props: { documents } };
 }
 
 export default function Home({ documents }) {
-  const cv = documents.find((doc) => doc.type === 'cv' && doc.available);
+  const cv = documents.find((doc) => doc.type === "cv" && doc.available);
   const cvFile = cv ? cv.file : null;
 
   return (
@@ -31,9 +31,9 @@ export default function Home({ documents }) {
         <title>{siteConfig.title}</title>
         <meta name="description" content={siteConfig.description} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href={siteConfig.domain} />
+        <link rel="canonical" href={siteConfig.domain + "/portfolio"} />
         <meta property="og:type" content="website" />
-        <meta property="og:locale" content="fr_FR" />
+        <meta property="og:locale" content="en_US" />
         <meta property="og:site_name" content={siteConfig.brand} />
         <meta property="og:title" content={siteConfig.title} />
         <meta property="og:description" content={siteConfig.description} />

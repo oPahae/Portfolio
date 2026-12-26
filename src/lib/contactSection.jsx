@@ -1,12 +1,13 @@
-import { ArrowUpRight } from 'lucide-react';
-import SectionHeading from './sectionHeading';
-import { socialLinks } from '../lib/portfolio';
-import { container, focusRing, sectionSpacing } from '../lib/classes';
+import MessageForm from "./messageForm";
+import { ArrowUpRight } from "lucide-react";
+import SectionHeading from "./sectionHeading";
+import { socialLinks } from "../lib/portfolio";
+import { container, focusRing, sectionSpacing } from "../lib/classes";
 
 const descriptions = {
-  github: 'Source code of my projects',
-  linkedin: 'Professional background and recommendations',
-  whatsapp: 'Direct message',
+  github: "Source code of my projects",
+  linkedin: "Professional background and recommendations",
+  whatsapp: "Direct message",
 };
 
 export default function ContactSection() {
@@ -39,7 +40,9 @@ export default function ContactSection() {
                   <span className="flex items-center gap-4">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                     <span>
-                      <span className="block font-display text-xl font-semibold">{link.name}</span>
+                      <span className="block font-display text-xl font-semibold">
+                        {link.name}
+                      </span>
                       <span className="block text-sm text-muted dark:text-muted-dark">
                         {descriptions[link.id]}
                       </span>
@@ -54,6 +57,7 @@ export default function ContactSection() {
             );
           })}
         </ul>
+        <MessageForm />
       </div>
     </section>
   );

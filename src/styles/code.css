@@ -1,0 +1,394 @@
+.os .codeApp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  color: #ccc;
+  background: #1e1e1e;
+  --hover: #34363a;
+  --border: #333538;
+  font:
+    13px "Segoe UI",
+    Arial,
+    sans-serif;
+  user-select: none;
+}
+.frame:has(.codeApp) > header {
+  background: #181818;
+  color: #ddd;
+}
+.os .codeApp button:not(.monaco-editor *) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 5px 7px;
+  min-width: 0;
+  border-radius: 3px;
+}
+.os .codeApp button:focus-visible {
+  outline: 1px solid #3794ff;
+}
+.os .codeApp button:not(:disabled):hover {
+  background-color: #ffffff17;
+  color: white;
+}
+.os .codeApp svg {
+  width: 16px;
+  height: 16px;
+}
+.codeApp
+  :is(
+    .codeBar,
+    .codeBody,
+    .codeStatus,
+    .codeTabs,
+    .codeTabs > div,
+    .codePath,
+    .workbench,
+    .runHeader,
+    .codeSide > div
+  ) {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+.codeBar {
+  height: 37px;
+  background: #202020;
+  border-block: 1px solid var(--border);
+  padding: 0 6px;
+  gap: 4px;
+}
+.os .codeBar .codeSearch {
+  margin: auto;
+  width: 40%;
+  max-width: 410px;
+  justify-content: center;
+  border: 1px solid #474747;
+  background: #2b2b2b;
+  color: #bfbfbf;
+  height: 25px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.os .codeApp .codeBody,
+.os .codeApp .workbench {
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.activity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 46px;
+  background: #181818;
+  border-right: 1px solid var(--border);
+}
+.os .activity button {
+  width: 100%;
+  height: 46px;
+  justify-content: center;
+  border-left: 2px solid transparent;
+  color: #919191;
+}
+.os .activity button[aria-pressed="true"] {
+  color: #f2f2f2;
+  border-color: #168de2;
+}
+.os .activity svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.5;
+}
+.activity button:last-child {
+  margin-top: auto;
+}
+.codeSide {
+  display: flex;
+  flex-direction: column;
+  width: 208px;
+  flex-shrink: 0;
+  min-height: 0;
+  background: #181818;
+  border-right: 1px solid var(--border);
+}
+.codeSide > div {
+  padding: 4px 6px 3px 14px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+.codeSide > div:first-child {
+  justify-content: space-between;
+}
+.codeSide .codeDir {
+  font-weight: 600;
+  border-top: 1px solid var(--border);
+  padding: 1px 5px;
+}
+.codeDir button:first-child,
+.runHeader button:first-of-type {
+  margin-right: auto;
+}
+.codeSide section {
+  overflow: auto;
+  flex: 1;
+  padding-top: 4px;
+  scrollbar-width: thin;
+}
+.os .codeSide section button {
+  width: 100%;
+  height: 25px;
+  text-align: left;
+  gap: 5px;
+  padding: 2px 6px;
+  border-radius: 0;
+}
+.codeSide section button span,
+.codeStatus span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.codeSide section p {
+  padding: 12px 16px;
+  line-height: 1.6;
+  color: #aaa;
+}
+.codeSide .highlight {
+  background: #04395e;
+  color: white;
+}
+.codeApp button b {
+  font-size: 11px;
+  min-width: 17px;
+  text-align: center;
+}
+.editGroup,
+.runner {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+}
+.codeTabs {
+  overflow: auto;
+  scrollbar-width: none;
+  min-height: 0;
+  background: #181818;
+}
+.codeTabs > div {
+  border-right: 1px solid #2b2b2b;
+  height: 35px;
+  border-top: 1px solid transparent;
+  padding-left: 4px;
+  flex-shrink: 0;
+}
+.codeTabs .activeTab {
+  border-top-color: #0078d4;
+  background: #1e1e1e;
+  color: white;
+}
+.os .codeTabs button:last-child svg {
+  width: 14px;
+}
+.codePath {
+  height: 26px;
+  padding: 0 14px;
+  font-size: 12px;
+  color: #b7b7b7;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px #0002;
+  z-index: 1;
+}
+.monacoHost {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  user-select: text;
+}
+.codeWelcome {
+  margin: auto;
+  max-height: 100%;
+  overflow: auto;
+  padding: 20px;
+  text-align: left;
+}
+.codeWelcome img {
+  width: 56px;
+  margin-bottom: 18px;
+}
+.codeWelcome h2 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #eee;
+}
+.codeWelcome p {
+  color: #aaa;
+  margin: 4px 0 20px;
+}
+.os .codeWelcome button {
+  color: #55aff8;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.codeApp .codeStatus {
+  background: #007acc;
+  gap: 14px;
+  height: 23px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: white;
+  flex: none;
+}
+.codeStatus span:first-child {
+  display: flex;
+  gap: 5px;
+  margin-right: auto;
+  align-items: center;
+}
+.codeStatus span:not(:first-child) {
+  flex-shrink: 0;
+}
+.codeOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+}
+.codeOverlay > div {
+  width: min(480px, 95%);
+  background: #252526;
+  box-shadow: 0 8px 22px #0009;
+  border-radius: 7px;
+  border: 1px solid #393939;
+  padding: 6px;
+  margin: 5px auto;
+  max-height: 80%;
+  overflow: auto;
+}
+.codeApp :is(.codeSide, .codeOverlay) input {
+  display: block;
+  padding: 6px 8px;
+  outline: 1px solid #1589da;
+  width: 100%;
+  background: #333;
+  color: #fff;
+  margin: 0 0 6px;
+  border-radius: 3px;
+  user-select: text;
+}
+.codeApp .codeSide input {
+  width: calc(100% - 20px);
+  margin: 4px 10px;
+}
+.codeOverlay button {
+  width: 100%;
+  text-align: left;
+  overflow: hidden;
+}
+.codeOverlay button span {
+  margin-left: auto;
+  font-size: 11px;
+  color: #bdbdbd;
+}
+.codeOverlay button:first-of-type {
+  background: #04395e;
+}
+.runner {
+  border-left: 1px solid #444;
+  background: #181818;
+}
+.runHeader {
+  height: 35px;
+  border-bottom: 1px solid var(--border);
+  padding: 0 9px;
+  font-size: 11px;
+  gap: 4px;
+  overflow: hidden;
+  flex: none;
+}
+.runHeader button:first-of-type {
+  margin-left: auto;
+  margin-right: 0;
+}
+.runner iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: white;
+  color-scheme: light;
+}
+.runner.jsRun iframe {
+  display: none;
+}
+.runLog {
+  user-select: text;
+  overflow: auto;
+  max-height: 35%;
+  padding: 12px;
+  font:
+    13px/1.55 Consolas,
+    monospace;
+}
+.runLog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.runLog .runError {
+  color: #ff8b8b;
+}
+.jsRun .runLog {
+  max-height: none;
+}
+@container (max-width:800px) {
+  .codeSide {
+    width: 182px;
+  }
+  .workbench {
+    flex-direction: column;
+  }
+  .runner {
+    border-left: 0;
+    border-top: 1px solid #444;
+  }
+}
+@container (max-width:620px) {
+  .codeSide {
+    position: absolute;
+    inset: 0 auto 0 40px;
+    z-index: 10;
+    box-shadow: 4px 0 9px #0004;
+    width: 208px;
+  }
+  .activity {
+    width: 40px;
+  }
+  .codeBar button:nth-child(2) {
+    font-size: 0;
+  }
+  .codeBar {
+    gap: 0;
+  }
+  .codeApp .codeStatus {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .codeStatus span:nth-child(3) {
+    display: none;
+  }
+  .codeWelcome h2 {
+    font-size: 22px;
+  }
+  .codeWelcome img {
+    width: 40px;
+  }
+}

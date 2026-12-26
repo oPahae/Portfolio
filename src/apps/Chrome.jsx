@@ -1,4 +1,4 @@
-import React from 'react'
+import React from "react";
 
 const Chrome = () => {
   return (
@@ -10,7 +10,7 @@ const Chrome = () => {
         allowFullScreen
       ></iframe>
     </div>
-  )
-}
+  );
+};
 
-export default Chrome
+export default Chrome;

@@ -1,16 +1,31 @@
-import { Github, Linkedin, MessageCircle } from 'lucide-react';
+import { Github, Linkedin, MessageCircle } from "lucide-react";
 
 const socials = [
-  { name: 'GitHub', url: 'https://github.com/oPahae', icon: Github, hover: "hover:bg-black" },
-  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/bahaa-eddine-lamrissi-81366588a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app', icon: Linkedin, hover: "hover:bg-blue-600" },
-  { name: 'Whatsapp', url: 'https://wa.me/212713947508', icon: MessageCircle, hover: "hover:bg-green-600" },
+  {
+    name: "GitHub",
+    url: "https://github.com/oPahae",
+    icon: Github,
+    hover: "hover:bg-black",
+  },
+  {
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/bahaa-eddine-lamrissi-81366588a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+    icon: Linkedin,
+    hover: "hover:bg-blue-600",
+  },
+  {
+    name: "Whatsapp",
+    url: "https://wa.me/212713947508",
+    icon: MessageCircle,
+    hover: "hover:bg-green-600",
+  },
 ];
 
 const achievements = [
   {
-    title: "Baccalaureat",
-    company_name: "Lycée Ibno Rochd - Berrechid",
-    filliere: "Physics Sciences",
+    title: "High school diploma",
+    company_name: "Ibno Rochd High School - Berrechid",
+    filliere: "Physical sciences",
     icon: "/ibno rochd.jpeg",
     iconBg: "#383E56",
     date: "July 2021",
@@ -63,32 +78,240 @@ const achievements = [
 ];
 
 const SKILLS = {
-  js: { id: 1, name: "js", label: "JavaScript", shortDescription: "A scripting language used to make web pages interactive and dynamic.", color: "#f0db4f", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-  java: { id: 2, name: "java", label: "Java", shortDescription: "An object-oriented programming language used to build cross-platform applications.", color: "#5382a1", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
-  html: { id: 3, name: "html", label: "HTML", shortDescription: "The standard markup language used to structure the content of web pages.", color: "#e34c26", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
-  css: { id: 4, name: "css", label: "CSS", shortDescription: "A style sheet language used to define the visual appearance of HTML elements.", color: "#563d7c", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
-  php: { id: 6, name: "php", label: "PHP", shortDescription: "A server-side programming language used to build dynamic websites.", color: "#777bb3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" },
-  react: { id: 5, name: "react", label: "React", shortDescription: "A JavaScript library for building fast, reusable user interfaces with components.", color: "#61dafb", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-  nextjs: { id: 7, name: "nextjs", label: "Next.js", shortDescription: "A React-based framework for building full-stack web applications with server-side rendering.", color: "#fff", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
-  springboot: { id: 25, name: "springboot", label: "Spring Boot", shortDescription: "A powerful Java framework for quickly building robust backend applications and APIs.", color: "#6db33f", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" },
-  dart: { id: 26, name: "dart", label: "Dart", shortDescription: "A programming language optimized for building fast cross-platform applications.", color: "#0175c2", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" },
-  flutter: { id: 27, name: "flutter", label: "Flutter", shortDescription: "A UI framework from Google for building mobile, web and desktop applications from a single codebase.", color: "#02569b", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" },
-  tailwind: { id: 8, name: "tailwind", label: "Tailwind", shortDescription: "A utility-first CSS framework for quickly building responsive, custom interfaces.", color: "#38bdf8", icon: "https://cdn.simpleicons.org/tailwindcss/38BDF8" },
-  nodejs: { id: 9, name: "nodejs", label: "Node.js", shortDescription: "A runtime environment that allows JavaScript to run on the server side.", color: "#6cc24a", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
-  express: { id: 10, name: "express", label: "Express", shortDescription: "A minimalist framework for building web applications and APIs with Node.js.", color: "#fff", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" },
-  mysql: { id: 11, name: "mysql", label: "MySQL", shortDescription: "A popular, reliable open-source relational database management system.", color: "#00758f", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
-  mongodb: { id: 12, name: "mongodb", label: "MongoDB", shortDescription: "A NoSQL database that stores data as flexible JSON-like documents.", color: "#336791", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
-  git: { id: 13, name: "git", label: "Git", shortDescription: "A distributed version control system for tracking changes to source code.", color: "#f1502f", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-  github: { id: 14, name: "github", label: "GitHub", shortDescription: "A platform for hosting, managing and collaborating on code with Git.", color: "#000000", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
-  npm: { id: 16, name: "npm", label: "NPM", shortDescription: "The JavaScript package manager used to install libraries and manage dependencies.", color: "#fff", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" },
-  firebase: { id: 17, name: "firebase", label: "Firebase", shortDescription: "A Google platform offering backend services such as authentication, database and hosting.", color: "#ffca28", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" },
-  c: { id: 18, name: "C", label: "C", shortDescription: "A powerful programming language used for system and software development.", color: "#555555", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" },
-  gsap: { id: 19, name: "gsap", label: "GSAP", shortDescription: "A JavaScript library for creating high-performance, smooth animations on the web.", color: "#88ce02", icon: "https://cdn.simpleicons.org/greensock/8AC640" },
-  socketIO: { id: 20, name: "socketIO", label: "Socket.IO", shortDescription: "A library for real-time communication between client and server.", color: "#010101", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg" },
-  docker: { id: 21, name: "docker", label: "Docker", shortDescription: "A platform for developing, shipping and running applications in isolated containers.", color: "#2496ed", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
-  nginx: { id: 22, name: "nginx", label: "NginX", shortDescription: "A high-performance web server and reverse proxy used to serve static content and balance load.", color: "#008000", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" },
-  linux: { id: 23, name: "linux", label: "Linux", shortDescription: "An open-source operating system widely used on servers and for development.", color: "#fff", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
-  vercel: { id: 24, name: "vercel", label: "Vercel", shortDescription: "A cloud platform for deploying front-end applications, optimized for Next.js.", color: "#6cc24a", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg" },
+  js: {
+    id: 1,
+    name: "js",
+    label: "JavaScript",
+    shortDescription:
+      "A scripting language used to make web pages interactive and dynamic.",
+    color: "#f0db4f",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+  },
+  java: {
+    id: 2,
+    name: "java",
+    label: "Java",
+    shortDescription:
+      "An object-oriented programming language used to build cross-platform applications.",
+    color: "#5382a1",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+  },
+  html: {
+    id: 3,
+    name: "html",
+    label: "HTML",
+    shortDescription:
+      "The standard markup language used to structure the content of web pages.",
+    color: "#e34c26",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+  },
+  css: {
+    id: 4,
+    name: "css",
+    label: "CSS",
+    shortDescription:
+      "A style sheet language used to define the visual appearance of HTML elements.",
+    color: "#563d7c",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+  },
+  php: {
+    id: 6,
+    name: "php",
+    label: "PHP",
+    shortDescription:
+      "A server-side programming language used to build dynamic websites.",
+    color: "#777bb3",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
+  },
+  react: {
+    id: 5,
+    name: "react",
+    label: "React",
+    shortDescription:
+      "A JavaScript library for building fast, reusable user interfaces with components.",
+    color: "#61dafb",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+  },
+  nextjs: {
+    id: 7,
+    name: "nextjs",
+    label: "Next.js",
+    shortDescription:
+      "A React-based framework for building full-stack web applications with server-side rendering.",
+    color: "#fff",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+  },
+  springboot: {
+    id: 25,
+    name: "springboot",
+    label: "Spring Boot",
+    shortDescription:
+      "A powerful Java framework for quickly building robust backend applications and APIs.",
+    color: "#6db33f",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
+  },
+  dart: {
+    id: 26,
+    name: "dart",
+    label: "Dart",
+    shortDescription:
+      "A programming language optimized for building fast cross-platform applications.",
+    color: "#0175c2",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg",
+  },
+  flutter: {
+    id: 27,
+    name: "flutter",
+    label: "Flutter",
+    shortDescription:
+      "A UI framework from Google for building mobile, web and desktop applications from a single codebase.",
+    color: "#02569b",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg",
+  },
+  tailwind: {
+    id: 8,
+    name: "tailwind",
+    label: "Tailwind",
+    shortDescription:
+      "A utility-first CSS framework for quickly building responsive, custom interfaces.",
+    color: "#38bdf8",
+    icon: "https://cdn.simpleicons.org/tailwindcss/38BDF8",
+  },
+  nodejs: {
+    id: 9,
+    name: "nodejs",
+    label: "Node.js",
+    shortDescription:
+      "A runtime environment that allows JavaScript to run on the server side.",
+    color: "#6cc24a",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+  },
+  express: {
+    id: 10,
+    name: "express",
+    label: "Express",
+    shortDescription:
+      "A minimalist framework for building web applications and APIs with Node.js.",
+    color: "#fff",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+  },
+  mysql: {
+    id: 11,
+    name: "mysql",
+    label: "MySQL",
+    shortDescription:
+      "A popular, reliable open-source relational database management system.",
+    color: "#00758f",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+  },
+  mongodb: {
+    id: 12,
+    name: "mongodb",
+    label: "MongoDB",
+    shortDescription:
+      "A NoSQL database that stores data as flexible JSON-like documents.",
+    color: "#336791",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+  },
+  git: {
+    id: 13,
+    name: "git",
+    label: "Git",
+    shortDescription:
+      "A distributed version control system for tracking changes to source code.",
+    color: "#f1502f",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+  },
+  github: {
+    id: 14,
+    name: "github",
+    label: "GitHub",
+    shortDescription:
+      "A platform for hosting, managing and collaborating on code with Git.",
+    color: "#000000",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+  },
+  npm: {
+    id: 16,
+    name: "npm",
+    label: "NPM",
+    shortDescription:
+      "The JavaScript package manager used to install libraries and manage dependencies.",
+    color: "#fff",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg",
+  },
+  firebase: {
+    id: 17,
+    name: "firebase",
+    label: "Firebase",
+    shortDescription:
+      "A Google platform offering backend services such as authentication, database and hosting.",
+    color: "#ffca28",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
+  },
+  c: {
+    id: 18,
+    name: "C",
+    label: "C",
+    shortDescription:
+      "A powerful programming language used for system and software development.",
+    color: "#555555",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
+  },
+  gsap: {
+    id: 19,
+    name: "gsap",
+    label: "GSAP",
+    shortDescription:
+      "A JavaScript library for creating high-performance, smooth animations on the web.",
+    color: "#88ce02",
+    icon: "https://cdn.simpleicons.org/greensock/8AC640",
+  },
+  socketIO: {
+    id: 20,
+    name: "socketIO",
+    label: "Socket.IO",
+    shortDescription:
+      "A library for real-time communication between client and server.",
+    color: "#010101",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/socketio/socketio-original.svg",
+  },
+  docker: {
+    id: 21,
+    name: "docker",
+    label: "Docker",
+    shortDescription:
+      "A platform for developing, shipping and running applications in isolated containers.",
+    color: "#2496ed",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+  },
+  nginx: {
+    id: 22,
+    name: "nginx",
+    label: "NginX",
+    shortDescription:
+      "A high-performance web server and reverse proxy used to serve static content and balance load.",
+    color: "#008000",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
+  },
+  linux: {
+    id: 23,
+    name: "linux",
+    label: "Linux",
+    shortDescription:
+      "An open-source operating system widely used on servers and for development.",
+    color: "#fff",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
+  },
+  vercel: {
+    id: 24,
+    name: "vercel",
+    label: "Vercel",
+    shortDescription:
+      "A cloud platform for deploying front-end applications, optimized for Next.js.",
+    color: "#6cc24a",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
+  },
 };
 
 const feedbacks = [
@@ -97,21 +320,21 @@ const feedbacks = [
     image: "/linkedin.webp",
     description: "Director of CeliaFlex",
     text: "A very talented professional with an excellent command of modern technologies. Bahaa-eddine has demonstrated a remarkable ability to solve complex problems elegantly, and to design and deliver relevant, innovative solutions.",
-    linkedin: "https://www.linkedin.com/in/aziz-nasyr-b166785a"
+    linkedin: "https://www.linkedin.com/in/aziz-nasyr-b166785a",
   },
   {
     name: "Sofia El Amoury",
     image: "/linkedin.webp",
     description: "Professor at FST Settat",
     text: "All my congratulations on the excellent work you have accomplished and the effort you have put in.",
-    linkedin: null
+    linkedin: null,
   },
   {
     name: "Tayef Jihane",
     image: "/linkedin.webp",
     description: "Master's Student in Computer Systems and Networks",
     text: "I had the pleasure of collaborating with Bahaa-eddine on several projects. His creativity and attention to detail are impressive. He always delivers exceptionally high-quality work.",
-    linkedin: "https://www.linkedin.com/in/tayef-jihane-2a9a10273/"
+    linkedin: "https://www.linkedin.com/in/tayef-jihane-2a9a10273/",
   },
 ];
 
@@ -124,7 +347,7 @@ const projects = [
       "A professional web application dedicated to selling accounts for various digital platforms. It features a secure transaction management system and a smooth user interface.",
     technologies: ["HTML", "CSS", "Javascript", "PHP"],
     type: "freelance",
-    // github: "https://github.com/oPahae/Mediahod",
+
     lvl: 4,
     createdAt: "24/08/2024",
   },
@@ -202,7 +425,7 @@ const projects = [
       "A professional website developed for the Casafibre company in Nador, enabling complete management of services, customers, and requests within the company.",
     technologies: ["HTML", "TailwindCSS", "Javascript", "PHP"],
     type: "freelance",
-    // website: "https://casafibre-nador.com/admin/login.php",
+
     lvl: 5,
     createdAt: "15/02/2025",
   },
@@ -213,7 +436,7 @@ const projects = [
       "An online platform for managing car rental businesses. It offers a clear interface for booking, fleet management, and administrative tracking.",
     technologies: ["HTML", "TailwindCSS", "Javascript", "PHP"],
     type: "freelance",
-    // website: "https://location-autocar.com/auth/login.html",
+
     lvl: 8,
     createdAt: "29/02/2025",
   },
@@ -232,19 +455,17 @@ const projects = [
   {
     _id: ++i,
     title: "Club WORMZ",
-    description:
-      "Official website of the WORMZ Club at FST Settat.",
+    description: "Official website of the WORMZ Club at FST Settat.",
     technologies: ["React", "Express", "MongoDB"],
     type: "freelance",
-    // website: "https://wormz.vercel.app/classement",
+
     lvl: 11,
     createdAt: "12/11/2025",
   },
   {
     _id: ++i,
     title: "AOTWIKI",
-    description:
-      "An information hub for the anime series Attack on Titan.",
+    description: "An information hub for the anime series Attack on Titan.",
     technologies: ["NextJS"],
     type: "personnel",
     website: "https://aotwiki.vercel.app",
@@ -351,7 +572,7 @@ let k = 0;
 const documents = [
   {
     id: ++k,
-    type: 'cv',
+    type: "cv",
     title: "Curriculum Vitae",
     description: "My professional CV",
     date: "2026-10-31",
@@ -359,115 +580,121 @@ const documents = [
   },
   {
     id: ++k,
-    type: 'diplome',
-    title: "Certificate of Achievement – Bachelor's Degree in Computer Engineering",
+    type: "diplome",
+    title:
+      "Certificate of Achievement – Bachelor's Degree in Computer Engineering",
     description: "Degree obtained with Very Good honors",
-    provider: 'Faculty of Science and Technology Settat',
+    provider: "Faculty of Science and Technology Settat",
     date: "2025-12-25",
     file: "/docs/lst.pdf",
   },
   {
     id: ++k,
-    type: 'releve',
+    type: "releve",
     title: "Transcript – S6 GI",
     description: "Sixth semester – Bachelor's Degree in Computer Engineering",
-    provider: 'Faculty of Science and Technology Settat',
+    provider: "Faculty of Science and Technology Settat",
     date: "2025-06-20",
     file: "/docs/s6.pdf",
   },
   {
     id: ++k,
-    type: 'releve',
+    type: "releve",
     title: "Transcript – S5 GI",
     description: "Fifth semester – Bachelor's Degree in Computer Engineering",
-    provider: 'Faculty of Science and Technology Settat',
+    provider: "Faculty of Science and Technology Settat",
     date: "2025-06-18",
     file: "/docs/s5.pdf",
   },
   {
     id: ++k,
-    type: 'diplome',
+    type: "diplome",
     title: "Certificate of Achievement – DEUST MIP",
     description: "Degree obtained with Fairly Good honors",
-    provider: 'Faculty of Science and Technology Settat',
+    provider: "Faculty of Science and Technology Settat",
     date: "2024-12-25",
     file: "/docs/deust.pdf",
   },
   {
     id: ++k,
-    type: 'releve',
+    type: "releve",
     title: "Transcript – S4 MIP",
     description: "Fourth semester – Mathematics, Computer Science and Physics",
-    provider: 'Faculty of Science and Technology Settat',
+    provider: "Faculty of Science and Technology Settat",
     date: "2025-06-18",
     file: "/docs/s4.pdf",
   },
   {
     id: ++k,
-    type: 'releve',
+    type: "releve",
     title: "Transcript – S3 MIP",
     description: "Third semester – Mathematics, Computer Science and Physics",
-    provider: 'Faculty of Science and Technology Settat',
+    provider: "Faculty of Science and Technology Settat",
     date: "2025-06-18",
     file: "/docs/s3.pdf",
   },
   {
     id: ++k,
-    type: 'releve',
+    type: "releve",
     title: "Transcript – S2 MIP",
-    description: "Second semester – DEUST Mathematics, Computer Science and Physics",
-    provider: 'Faculty of Science and Technology Settat',
+    description:
+      "Second semester – DEUST Mathematics, Computer Science and Physics",
+    provider: "Faculty of Science and Technology Settat",
     date: "2025-06-18",
     file: "/docs/s2.pdf",
   },
   {
     id: ++k,
-    type: 'releve',
+    type: "releve",
     title: "Transcript – S1 MIP",
-    description: "First semester – DEUST Mathematics, Computer Science and Physics",
-    provider: 'Faculty of Science and Technology Settat',
+    description:
+      "First semester – DEUST Mathematics, Computer Science and Physics",
+    provider: "Faculty of Science and Technology Settat",
     date: "2025-06-18",
     file: "/docs/s1.pdf",
   },
   {
     id: ++k,
-    type: 'diplome',
-    title: "Baccalaureate Diploma",
+    type: "diplome",
+    title: "High school diplomae Diploma",
     description: "Diploma obtained with Good honors",
-    provider: 'Faculty of Science and Technology Settat',
+    provider: "Faculty of Science and Technology Settat",
     date: "2021-07-25",
     file: "/docs/bac.pdf",
   },
   {
     id: ++k,
-    type: 'certificat',
+    type: "certificat",
     title: "Linux Unhatched",
-    description: "Certificate of achievement attesting to theoretical and practical knowledge of Linux.",
+    description:
+      "Certificate of achievement attesting to theoretical and practical knowledge of Linux.",
     provider: "Cisco Networking Academy",
     date: "2024-11-02",
     file: "/docs/certificats/linux.pdf",
   },
   {
     id: ++k,
-    type: 'certificat',
+    type: "certificat",
     title: "Python Developer",
-    description: "Certificate of achievement attesting to theoretical and practical skills in Python development.",
+    description:
+      "Certificate of achievement attesting to theoretical and practical skills in Python development.",
     provider: "SoloLearn",
     date: "2024-10-08",
     file: "/docs/certificats/python.pdf",
   },
   {
     id: ++k,
-    type: 'certificat',
+    type: "certificat",
     title: "Java Intermediate",
-    description: "Certificate of achievement attesting to theoretical and practical skills in intermediate Java.",
+    description:
+      "Certificate of achievement attesting to theoretical and practical skills in intermediate Java.",
     provider: "SoloLearn",
     date: "2024-09-29",
     file: "/docs/certificats/java.pdf",
   },
   {
     id: ++k,
-    type: 'certificat',
+    type: "certificat",
     title: "IELTS Result",
     description: "Official English proficiency assessment test.",
     provider: "IELTS",
@@ -476,27 +703,30 @@ const documents = [
   },
   {
     id: ++k,
-    type: 'certificat',
+    type: "certificat",
     title: "TCF Result",
-    description: "French knowledge test – Assessment of French proficiency level.",
+    description:
+      "French knowledge test – Assessment of French proficiency level.",
     provider: "France Éducation international",
     date: "2026-01-19",
     file: "/docs/tcf.pdf",
   },
   {
     id: ++k,
-    type: 'stage',
+    type: "stage",
     title: "Internship Certificate – International Central University",
-    description: "Certificate confirming the completion of an internship at the International Central University in Casablanca.",
+    description:
+      "Certificate confirming the completion of an internship at the International Central University in Casablanca.",
     provider: "International Central University – Casablanca",
     date: "2026-10-02",
     file: "/docs/stages/uic.pdf",
   },
   {
     id: ++k,
-    type: 'stage',
+    type: "stage",
     title: "Internship Certificate – Nobough Academy",
-    description: "Certificate confirming the completion of an internship at Nobough Academy.",
+    description:
+      "Certificate confirming the completion of an internship at Nobough Academy.",
     provider: "Nobough Academy",
     date: "2025-06-10",
     file: "/docs/stages/nobough.pdf",
@@ -512,21 +742,21 @@ let j = 0;
 const media = [
   {
     id: ++j,
-    type: 'video',
+    type: "video",
     name: "Me in AOT's world",
-    content: `<script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/hoyt9s77oc.js" async type="module"></script><style>wistia-player[media-id='hoyt9s77oc']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/hoyt9s77oc/swatch'); display: block; filter: blur(5px); }</style> <wistia-player media-id="hoyt9s77oc" wistia-popover="true" aspect="2.0" style="width: 150px;height: 75px;"></wistia-player>`
+    content: `<script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/hoyt9s77oc.js" async type="module"></script><style>wistia-player[media-id='hoyt9s77oc']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/hoyt9s77oc/swatch'); display: block; filter: blur(5px); }</style> <wistia-player media-id="hoyt9s77oc" wistia-popover="true" aspect="2.0" style="width: 150px;height: 75px;"></wistia-player>`,
   },
   {
     id: ++j,
-    type: 'video',
+    type: "video",
     name: "My Final Year Project Defense",
-    content: `<script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/4yhf21rzrd.js" async type="module"></script><style>wistia-player[media-id='4yhf21rzrd']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/4yhf21rzrd/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="4yhf21rzrd" aspect="1.7777777777777777"></wistia-player>`
+    content: `<script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/4yhf21rzrd.js" async type="module"></script><style>wistia-player[media-id='4yhf21rzrd']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/4yhf21rzrd/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="4yhf21rzrd" aspect="1.7777777777777777"></wistia-player>`,
   },
   {
     id: ++j,
-    type: 'video',
-    name: 'ألم يان للذين ءامنوا',
-    content: `<script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/vx5mblf79a.js" async type="module"></script><style>wistia-player[media-id='vx5mblf79a']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/vx5mblf79a/swatch'); display: block; filter: blur(5px); }</style> <wistia-player media-id="vx5mblf79a" wistia-popover="true" aspect="1.7777777777777777" style="width: 150px;height: 84px;"></wistia-player>`
+    type: "video",
+    name: "ألم يان للذين ءامنوا",
+    content: `<script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/vx5mblf79a.js" async type="module"></script><style>wistia-player[media-id='vx5mblf79a']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/vx5mblf79a/swatch'); display: block; filter: blur(5px); }</style> <wistia-player media-id="vx5mblf79a" wistia-popover="true" aspect="1.7777777777777777" style="width: 150px;height: 84px;"></wistia-player>`,
   },
 ];
 
@@ -559,5 +789,14 @@ const voiceCommands = [
   { words: ["close all", "close", "clear"], page: "" },
 ];
 
-
-export { socials, achievements, SKILLS, feedbacks, projects, documents, config, media, voiceCommands };
+export {
+  socials,
+  achievements,
+  SKILLS,
+  feedbacks,
+  projects,
+  documents,
+  config,
+  media,
+  voiceCommands,
+};

@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Play, Pause, Volume2, VolumeX, RotateCcw, Music } from 'lucide-react';
+import React, { useState, useEffect, useRef } from "react";
+import { Play, Pause, Volume2, VolumeX, RotateCcw, Music } from "lucide-react";
 
-const AudioPlayer = ({ setPage }) => {
+const AudioPlayer = ({ setPage, source }) => {
   const [fileData, setFileData] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -14,9 +14,9 @@ const AudioPlayer = ({ setPage }) => {
   }, []);
 
   const initDB = () => {
-    const request = indexedDB.open('DesktopDB', 1);
+    const request = indexedDB.open("DesktopDB", 1);
 
-    request.onerror = () => console.error('Database error');
+    request.onerror = () => console.error("Database error");
 
     request.onsuccess = (e) => {
       db.current = e.target.result;
@@ -25,41 +25,43 @@ const AudioPlayer = ({ setPage }) => {
 
     request.onupgradeneeded = (e) => {
       const database = e.target.result;
-      if (!database.objectStoreNames.contains('items')) {
-        const objectStore = database.createObjectStore('items', { keyPath: 'id' });
-        objectStore.createIndex('type', 'type', { unique: false });
-        objectStore.createIndex('path', 'path', { unique: false });
+      if (!database.objectStoreNames.contains("items")) {
+        const objectStore = database.createObjectStore("items", {
+          keyPath: "id",
+        });
+        objectStore.createIndex("type", "type", { unique: false });
+        objectStore.createIndex("path", "path", { unique: false });
       }
     };
   };
 
   const loadFile = () => {
-    const currentFile = localStorage.getItem('currentFile');
-    if(currentFile.startsWith('/')) {
-      setFileData({ content: currentFile })
-      return
-    }
-    
-    if (!currentFile) {
-      setPage('');
+    const currentFile = source || localStorage.getItem("currentFile");
+    if (currentFile?.startsWith("/")) {
+      setFileData({ content: currentFile });
       return;
     }
 
-    const transaction = db.current.transaction(['items'], 'readonly');
-    const objectStore = transaction.objectStore('items');
+    if (!currentFile) {
+      setPage("");
+      return;
+    }
+
+    const transaction = db.current.transaction(["items"], "readonly");
+    const objectStore = transaction.objectStore("items");
     const request = objectStore.getAll();
 
     request.onsuccess = (e) => {
       const allItems = e.target.result;
-      const file = allItems.find(item => {
+      const file = allItems.find((item) => {
         const filePath = `${item.path}/${item.name}`;
-        return filePath === currentFile && item.type === 'audio';
+        return filePath === currentFile && item.type === "audio";
       });
 
       if (file) {
         setFileData(file);
       } else {
-        setPage('');
+        setPage("");
       }
     };
   };
@@ -98,8 +100,7 @@ const AudioPlayer = ({ setPage }) => {
 
   const handleSeek = (e) => {
     if (audioRef.current) {
-      const newTime =
-        (e.target.value / 100) * audioRef.current.duration;
+      const newTime = (e.target.value / 100) * audioRef.current.duration;
       audioRef.current.currentTime = newTime;
       setProgress(e.target.value);
     }
@@ -108,7 +109,7 @@ const AudioPlayer = ({ setPage }) => {
   if (!fileData) {
     return (
       <div className="fixed inset-0 bg-neutral-900 flex items-center justify-center">
-        <div className="text-white text-xl">Chargement...</div>
+        <div className="text-white text-xl">Loading…</div>
       </div>
     );
   }
@@ -133,13 +134,22 @@ const AudioPlayer = ({ setPage }) => {
           className="w-full my-3 accent-blue-500 cursor-pointer"
         />
         <div className="flex items-center justify-center gap-6 mt-2">
-          <button onClick={togglePlay} className="hover:text-blue-400 transition">
+          <button
+            onClick={togglePlay}
+            className="hover:text-blue-400 transition"
+          >
             {isPlaying ? <Pause size={28} /> : <Play size={28} />}
           </button>
-          <button onClick={restartAudio} className="hover:text-green-400 transition">
+          <button
+            onClick={restartAudio}
+            className="hover:text-green-400 transition"
+          >
             <RotateCcw size={26} />
           </button>
-          <button onClick={toggleMute} className="hover:text-yellow-400 transition">
+          <button
+            onClick={toggleMute}
+            className="hover:text-yellow-400 transition"
+          >
             {isMuted ? <VolumeX size={26} /> : <Volume2 size={26} />}
           </button>
         </div>
